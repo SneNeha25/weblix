@@ -9,20 +9,11 @@ import { contactSchema, type ContactFormValues } from '@/lib/schema';
 import { budgetOptions, siteConfig } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
-<<<<<<< HEAD
 function buildWhatsAppLink(data: ContactFormValues) {
   const text = encodeURIComponent(
     `New inquiry from ${data.name || 'website visitor'}\n\nName: ${data.name || ''}\nEmail: ${data.email || ''}\nPhone: ${data.phone || ''}\nCompany: ${data.company || ''}\nBudget: ${data.budget || ''}\n\nMessage:\n${data.message || ''}`
   );
   return `${siteConfig.whatsapp}?text=${text}`;
-=======
-function buildMailtoLink(data: ContactFormValues) {
-  const subject = encodeURIComponent(`New inquiry from ${data.name || 'website visitor'}`);
-  const body = encodeURIComponent(
-    `Name: ${data.name || ''}\nEmail: ${data.email || ''}\nPhone: ${data.phone || ''}\nCompany: ${data.company || ''}\nBudget: ${data.budget || ''}\n\nMessage:\n${data.message || ''}`
-  );
-  return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
->>>>>>> a9e3cbd2987843dbc8445f315c9bb1fff0ba88e9
 }
 
 export default function ContactForm() {
@@ -37,37 +28,10 @@ export default function ContactForm() {
   });
 
   async function onSubmit(data: ContactFormValues) {
-<<<<<<< HEAD
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      const result = await res.json();
-
-      if (res.ok && result.success) {
-        setSubmitted(true);
-        reset();
-        return;
-      }
-
-      // Email not configured / failed on the server -> fall back to WhatsApp
-      window.open(buildWhatsAppLink(data), '_blank', 'noopener,noreferrer');
-      setSubmitted(true);
-      reset();
-    } catch {
-      // Network or unexpected error -> fall back to WhatsApp
-      window.open(buildWhatsAppLink(data), '_blank', 'noopener,noreferrer');
-      setSubmitted(true);
-      reset();
-    }
-=======
-    const mailtoLink = buildMailtoLink(data);
-    window.location.href = mailtoLink;
+    // Always send the inquiry straight to WhatsApp instead of hitting an API
+    window.open(buildWhatsAppLink(data), '_blank', 'noopener,noreferrer');
     setSubmitted(true);
     reset();
->>>>>>> a9e3cbd2987843dbc8445f315c9bb1fff0ba88e9
   }
 
   const inputClass =
@@ -85,7 +49,8 @@ export default function ContactForm() {
         </div>
         <h3 className="text-2xl font-semibold mb-2">Message Sent!</h3>
         <p className="text-base text-white/55 mb-6">
-          Thanks for reaching out. Our team will get back to you within 24 hours with your free quotation.
+          Thanks for reaching out. We've opened WhatsApp with your message — just hit send there and our team will get
+          back to you within 24 hours.
         </p>
         <button onClick={() => setSubmitted(false)} className="btn-outline">
           Send Another Message
