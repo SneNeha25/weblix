@@ -170,7 +170,7 @@ export const portfolio: PortfolioItem[] = [
     category: 'Travel',
     description:
       'A dynamic travel booking platform for exploring Sri Lanka, featuring curated tours and seamless reservations.',
-    image: 'PearlGo.jpg',
+    image: 'pearlgoo.png',
     tech: ['Next.js', 'Tailwind CSS', 'Framer Motion'],
     href: 'https://pearlgo.vercel.app/',
   },
