@@ -9,11 +9,20 @@ import { contactSchema, type ContactFormValues } from '@/lib/schema';
 import { budgetOptions, siteConfig } from '@/lib/data';
 import { cn } from '@/lib/utils';
 
+<<<<<<< HEAD
 function buildWhatsAppLink(data: ContactFormValues) {
   const text = encodeURIComponent(
     `New inquiry from ${data.name || 'website visitor'}\n\nName: ${data.name || ''}\nEmail: ${data.email || ''}\nPhone: ${data.phone || ''}\nCompany: ${data.company || ''}\nBudget: ${data.budget || ''}\n\nMessage:\n${data.message || ''}`
   );
   return `${siteConfig.whatsapp}?text=${text}`;
+=======
+function buildMailtoLink(data: ContactFormValues) {
+  const subject = encodeURIComponent(`New inquiry from ${data.name || 'website visitor'}`);
+  const body = encodeURIComponent(
+    `Name: ${data.name || ''}\nEmail: ${data.email || ''}\nPhone: ${data.phone || ''}\nCompany: ${data.company || ''}\nBudget: ${data.budget || ''}\n\nMessage:\n${data.message || ''}`
+  );
+  return `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
+>>>>>>> a9e3cbd2987843dbc8445f315c9bb1fff0ba88e9
 }
 
 export default function ContactForm() {
@@ -28,6 +37,7 @@ export default function ContactForm() {
   });
 
   async function onSubmit(data: ContactFormValues) {
+<<<<<<< HEAD
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -52,6 +62,12 @@ export default function ContactForm() {
       setSubmitted(true);
       reset();
     }
+=======
+    const mailtoLink = buildMailtoLink(data);
+    window.location.href = mailtoLink;
+    setSubmitted(true);
+    reset();
+>>>>>>> a9e3cbd2987843dbc8445f315c9bb1fff0ba88e9
   }
 
   const inputClass =
