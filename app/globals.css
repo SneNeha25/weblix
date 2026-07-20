@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #080812;
+  --primary: #8b5cf6;
+  --secondary: #a855f7;
+  --accent: #c084fc;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a16;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8b5cf6, #a855f7);
+  border-radius: 10px;
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-6 sm:px-8 lg:px-12;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(139, 92, 246, 0.18);
+  }
+
+  .glass-card {
+    @apply glass rounded-xl2 transition-all duration-500;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 40px rgba(139, 92, 246, 0.35);
+    transform: translateY(-6px);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7 45%, #c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-gradient {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full bg-gradient-purple bg-300% bg-left px-8 py-3.5 font-semibold text-white transition-all duration-500 overflow-hidden;
+    background-size: 200% auto;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+  }
+
+  .btn-gradient:hover {
+    background-position: right center;
+    box-shadow: 0 0 45px rgba(168, 85, 247, 0.65);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-primary/40 px-8 py-3.5 font-semibold text-white transition-all duration-300 hover:border-accent hover:bg-primary/10;
+  }
+
+  .section {
+    @apply relative py-24 sm:py-28 lg:py-32;
+  }
+
+  .eyebrow {
+    @apply inline-block text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-accent mb-4;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(139, 92, 246, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .noise {
+    position: relative;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
